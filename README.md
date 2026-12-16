@@ -1,11 +1,12 @@
-# Hi, I'm Josue Bernal 👋
+# Hola, soy Josue Bernal 👋
 
-### Business Planning Partner · scenario planning · capacity planning · analytics automation
+**Español** · [English](https://github.com/josuebernalr49-source/josuebernalr49-source/blob/main/README.en.md)
 
-I turn raw operational data into plans that finance and operations can trust: scenario forecasts,
-staffing plans and reporting pipelines — built as tested, documented code instead of fragile spreadsheets.
+### Business Planning Partner · planeación por escenarios · planeación de capacidad · automatización analítica
 
-🇪🇸 *[Versión en español abajo](#-en-español).*
+Convierto datos operativos en planes en los que finanzas y operaciones pueden confiar: proyecciones por
+escenario, planes de personal y procesos de reportería construidos como código probado y documentado, no
+como hojas de cálculo frágiles.
 
 ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
 ![pandas](https://img.shields.io/badge/pandas-150458?logo=pandas&logoColor=white)
@@ -20,97 +21,7 @@ staffing plans and reporting pipelines — built as tested, documented code inst
 
 ---
 
-## What I do
-
-- **Scenario planning & budgeting** — forecasts of active subjects and activities under Pessimistic,
-  Conservative and Optimistic scenarios, with annual and multi-year tables ready for the budget cycle.
-- **Capacity planning** — translate activity forecasts into FTE by site, role and month using
-  country-specific business-day calendars, and show where hiring gaps open up.
-- **Reporting automation** — replace manual refreshes with Python + DuckDB pipelines that deliver in
-  seconds and flag data problems before they reach a report.
-- **Governance of numbers** — every change is validated against reference figures and an automated
-  old-vs-new comparison, and documented so anyone can audit where a number comes from.
-
-## Featured projects
-
-The first one is a complete planning case, invented from end to end. The other four are clean-room
-re-implementations of production work. All five use synthetic data and fictional names.
-
-| Project | The question it answers | Stack |
-|---|---|---|
-| [**clinical-planning-database**](https://github.com/josuebernalr49-source/clinical-planning-database) | How much will next year bring, and who do we need? A million-row database, the SQL that answers and the budget that comes out ([open it in your browser](https://josuebernalr49-source.github.io/clinical-planning-database/) · [read the memo](https://github.com/josuebernalr49-source/clinical-planning-database/blob/main/docs/budget-2027.md)) | SQL · DuckDB · Excel · DuckDB-Wasm |
-| [**clinical-ops-etl**](https://github.com/josuebernalr49-source/clinical-ops-etl) | How do we get *one trusted activity table* out of messy exports from four sites? | pandas · DuckDB · Parquet · pytest |
-| [**enrollment-scenario-forecast**](https://github.com/josuebernalr49-source/enrollment-scenario-forecast) | How many active subjects per study, month and year — under each scenario? ([live dashboard](https://josuebernalr49-source.github.io/enrollment-scenario-forecast/dashboard/)) | pandas · Plotly · Streamlit · Excel |
-| [**workforce-capacity-planner**](https://github.com/josuebernalr49-source/workforce-capacity-planner) | How many people does each scenario need — where and when? | pandas · holidays · DuckDB |
-| [**pipeline-regression-harness**](https://github.com/josuebernalr49-source/pipeline-regression-harness) | Did the refactor change any reported number? | pandas · pytest · GitHub Actions |
-
-```mermaid
-flowchart LR
-    A["Messy exports<br/>CTMS · CRM · trackers"] --> B["clinical-ops-etl<br/>one trusted activity table"]
-    B --> C["enrollment-scenario-forecast<br/>active subjects × scenario"]
-    B --> D["workforce-capacity-planner<br/>FTE by site · role · month"]
-    C --> E["Budget &<br/>operations reviews"]
-    D --> E
-    F["pipeline-regression-harness<br/>old vs new: 0 unexplained diffs"] -. guards .-> B
-    G[("clinical-planning-database<br/>the whole case in SQL")] --> E
-    G -. "same numbers" .-> C
-    G -. "same numbers" .-> D
-```
-
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://josuebernalr49-source.github.io/clinical-planning-database/"><img src="https://raw.githubusercontent.com/josuebernalr49-source/clinical-planning-database/main/docs/img/explorer.png" alt="Web page: why 2026 revenue missed the budget, with its waterfall chart and the SQL behind it (synthetic data)"></a>
-      <br><sub><b>clinical-planning-database</b> · 26 business questions in SQL (opens the web explorer)</sub>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://josuebernalr49-source.github.io/enrollment-scenario-forecast/dashboard/"><img src="https://raw.githubusercontent.com/josuebernalr49-source/enrollment-scenario-forecast/main/docs/img/forecast_scenarios.png" alt="Line chart: actual active subjects up to November 2026, then Pessimistic, Conservative and Optimistic projections to 2031 (synthetic data)"></a>
-      <br><sub><b>enrollment-scenario-forecast</b> · actuals + three scenarios (opens the live dashboard)</sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://github.com/josuebernalr49-source/clinical-ops-etl"><img src="https://raw.githubusercontent.com/josuebernalr49-source/clinical-ops-etl/main/docs/img/executed_by_month.png" alt="Line chart: executed activities per month for four fictional sites, 2021 to 2026 (synthetic data)"></a>
-      <br><sub><b>clinical-ops-etl</b> · executed activities per site and month</sub>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://github.com/josuebernalr49-source/workforce-capacity-planner"><img src="https://raw.githubusercontent.com/josuebernalr49-source/workforce-capacity-planner/main/docs/img/03_fte_by_scenario.png" alt="Line chart: network FTE needed under three scenarios against current headcount, 2027 to 2031 (synthetic data)"></a>
-      <br><sub><b>workforce-capacity-planner</b> · FTE needed vs current headcount</sub>
-    </td>
-  </tr>
-</table>
-
-## Impact highlights (production work, anonymized)
-
-| | Result |
-|---|---|
-| ⏱️ Speed | Single-site pipeline **124 s → ~10 s** (−92%); full reporting suite **~215 s → ~105 s** |
-| 🧮 Scale | **~1M+ activity records** and **~20k subjects** consolidated across 4 sites on every run |
-| ✅ Trust | A full refactor validated with **97 automated comparisons — 0 unexplained differences** |
-| 🔍 Data quality | Recovered **~11.6k rows** that a mixed-format date bug was dropping silently; date failures **27.5% → 0%** |
-| 📅 Planning | Code-based holiday calendars for 4 countries replaced a manual sheet that disagreed in **231 site-months** |
-| 📊 Budget | Active subjects per study, month and year under 3 scenarios; removed a **~32% overstatement** caused by a cancelled study |
-
-## How I work
-
-1. **Business rule first.** Every number has a written definition agreed with whoever consumes it
-   (for example, *"active in the year = active at the start + new entries"*, confirmed with finance).
-2. **Never fail silently.** Rows that are dropped, unmapped or unparsable are counted and reported.
-3. **Validate every change.** Reference figures plus an old-vs-new comparison before anything is shared.
-4. **Document for the next person.** Each module has its rules, maintenance tasks, reference figures
-   and a change history.
-
----
-
-## 🇪🇸 En español
-
-### Business Planning Partner · planeación por escenarios · planeación de capacidad · automatización analítica
-
-Convierto datos operativos en planes en los que finanzas y operaciones pueden confiar: proyecciones por
-escenario, planes de personal y procesos de reportería construidos como código probado y documentado, no
-como hojas de cálculo frágiles.
-
-### Qué hago
+## Qué hago
 
 - **Planeación por escenarios y presupuesto:** proyecciones de sujetos activos y de actividades en
   escenarios Pesimista, Conservador y Optimista, con tablas anuales y multianuales listas para el presupuesto.
@@ -122,31 +33,67 @@ como hojas de cálculo frágiles.
   automática entre la versión anterior y la nueva, y queda documentado para que cualquiera pueda auditar
   de dónde sale un número.
 
-### Proyectos destacados
+## Proyectos destacados
 
 El primero es un caso completo de planeación, inventado de principio a fin. Los otros cuatro son
 re-implementaciones desde cero de trabajo real. Los cinco usan datos sintéticos y nombres ficticios.
 
-| Proyecto | La pregunta que responde |
-|---|---|
-| [**clinical-planning-database**](https://github.com/josuebernalr49-source/clinical-planning-database/blob/main/README.es.md) | ¿Cuánto traerá el próximo año y a quién necesitamos? Una base de un millón de filas, el SQL que responde y el presupuesto que sale de ella ([ábrela en tu navegador](https://josuebernalr49-source.github.io/clinical-planning-database/?lang=es) · [lee el memo](https://github.com/josuebernalr49-source/clinical-planning-database/blob/main/docs/budget-2027.es.md)) |
-| [**clinical-ops-etl**](https://github.com/josuebernalr49-source/clinical-ops-etl) | ¿Cómo obtener *una sola tabla confiable* de actividades a partir de exportaciones desordenadas de cuatro centros? |
-| [**enrollment-scenario-forecast**](https://github.com/josuebernalr49-source/enrollment-scenario-forecast) | ¿Cuántos sujetos activos habrá por estudio, mes y año en cada escenario? ([tablero en vivo](https://josuebernalr49-source.github.io/enrollment-scenario-forecast/dashboard/)) |
-| [**workforce-capacity-planner**](https://github.com/josuebernalr49-source/workforce-capacity-planner) | ¿Cuántas personas necesita cada escenario, dónde y cuándo? |
-| [**pipeline-regression-harness**](https://github.com/josuebernalr49-source/pipeline-regression-harness) | ¿La nueva versión cambió alguna cifra reportada? |
+| Proyecto | La pregunta que responde | Herramientas |
+|---|---|---|
+| [**clinical-planning-database**](https://github.com/josuebernalr49-source/clinical-planning-database/blob/main/README.es.md) | ¿Cuánto traerá el próximo año y a quién necesitamos? Una base de un millón de filas, el SQL que responde y el presupuesto que sale de ella ([ábrela en tu navegador](https://josuebernalr49-source.github.io/clinical-planning-database/?lang=es) · [lee el memo](https://github.com/josuebernalr49-source/clinical-planning-database/blob/main/docs/budget-2027.es.md)) | SQL · DuckDB · Excel · DuckDB-Wasm |
+| [**clinical-ops-etl**](https://github.com/josuebernalr49-source/clinical-ops-etl/blob/main/README.es.md) | ¿Cómo obtener *una sola tabla confiable* de actividades a partir de exportaciones desordenadas de cuatro centros? | pandas · DuckDB · Parquet · pytest |
+| [**enrollment-scenario-forecast**](https://github.com/josuebernalr49-source/enrollment-scenario-forecast/blob/main/README.es.md) | ¿Cuántos sujetos activos habrá por estudio, mes y año en cada escenario? ([tablero en vivo, en inglés](https://josuebernalr49-source.github.io/enrollment-scenario-forecast/dashboard/)) | pandas · Plotly · Streamlit · Excel |
+| [**workforce-capacity-planner**](https://github.com/josuebernalr49-source/workforce-capacity-planner/blob/main/README.es.md) | ¿Cuántas personas necesita cada escenario, dónde y cuándo? | pandas · holidays · DuckDB |
+| [**pipeline-regression-harness**](https://github.com/josuebernalr49-source/pipeline-regression-harness/blob/main/README.es.md) | ¿La nueva versión cambió alguna cifra reportada? | pandas · pytest · GitHub Actions |
 
-### Resultados destacados (trabajo real, anonimizado)
+```mermaid
+flowchart LR
+    A["Exportaciones desordenadas<br/>CTMS · CRM · hojas"] --> B["clinical-ops-etl<br/>una tabla confiable de actividades"]
+    B --> C["enrollment-scenario-forecast<br/>sujetos activos × escenario"]
+    B --> D["workforce-capacity-planner<br/>FTE por centro · cargo · mes"]
+    C --> E["Presupuesto y<br/>revisiones de operaciones"]
+    D --> E
+    F["pipeline-regression-harness<br/>versión anterior frente a la nueva"] -. protege .-> B
+    G[("clinical-planning-database<br/>el caso completo en SQL")] --> E
+    G -. "mismas cifras" .-> C
+    G -. "mismas cifras" .-> D
+```
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://josuebernalr49-source.github.io/clinical-planning-database/?lang=es"><img src="https://raw.githubusercontent.com/josuebernalr49-source/clinical-planning-database/main/docs/img/explorer.es.png" alt="Página web: por qué el ingreso 2026 no llegó al presupuesto, con su gráfica de cascada y el SQL que la responde (datos sintéticos)"></a>
+      <br><sub><b>clinical-planning-database</b> · 26 preguntas de negocio en SQL (abre el explorador web)</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/josuebernalr49-source/enrollment-scenario-forecast/blob/main/README.es.md"><img src="https://raw.githubusercontent.com/josuebernalr49-source/josuebernalr49-source/main/img/sujetos_activos.png" alt="Gráfica de líneas: sujetos activos reales hasta noviembre de 2026 y proyecciones pesimista, conservadora y optimista hasta 2031 (datos sintéticos)"></a>
+      <br><sub><b>enrollment-scenario-forecast</b> · dato real y tres escenarios</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/josuebernalr49-source/clinical-ops-etl/blob/main/README.es.md"><img src="https://raw.githubusercontent.com/josuebernalr49-source/josuebernalr49-source/main/img/actividades_por_mes.png" alt="Gráfica de líneas: actividades ejecutadas por mes en cuatro centros ficticios, de 2021 a 2026 (datos sintéticos)"></a>
+      <br><sub><b>clinical-ops-etl</b> · actividades ejecutadas por centro y mes</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/josuebernalr49-source/workforce-capacity-planner/blob/main/README.es.md"><img src="https://raw.githubusercontent.com/josuebernalr49-source/josuebernalr49-source/main/img/personal_por_escenario.png" alt="Gráfica de líneas: FTE que necesita la red en tres escenarios frente al personal actual, de 2027 a 2031 (datos sintéticos)"></a>
+      <br><sub><b>workforce-capacity-planner</b> · FTE necesario frente al personal actual</sub>
+    </td>
+  </tr>
+</table>
+
+## Resultados destacados (trabajo real, anonimizado)
 
 | | Resultado |
 |---|---|
 | ⏱️ Velocidad | Proceso de un centro de **124 s a ~10 s** (−92 %); toda la reportería de **~215 s a ~105 s** |
 | 🧮 Escala | **Más de 1 millón de actividades** y **~20 mil sujetos** consolidados de 4 centros en cada corrida |
 | ✅ Confianza | Una reestructuración completa validada con **97 comparaciones automáticas: 0 diferencias sin explicar** |
-| 🔍 Calidad de datos | Recuperé **~11.6 mil filas** que un error de fechas con formatos mezclados descartaba en silencio; fechas fallidas de **27.5 % a 0 %** |
+| 🔍 Calidad de datos | Recuperé **~11,6 mil filas** que un error de fechas con formatos mezclados descartaba en silencio; fechas fallidas de **27,5 % a 0 %** |
 | 📅 Planeación | Calendarios de feriados en código para 4 países reemplazaron una hoja manual que difería en **231 meses-centro** |
 | 📊 Presupuesto | Sujetos activos por estudio, mes y año en 3 escenarios; eliminé una **sobreestimación de ~32 %** causada por un estudio cancelado |
 
-### Cómo trabajo
+## Cómo trabajo
 
 1. **Primero la regla de negocio.** Cada cifra tiene una definición escrita y acordada con quien la usa
    (por ejemplo, *"sujetos activos en el año = activos al inicio + ingresos"*, confirmada con finanzas).
