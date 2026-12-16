@@ -33,10 +33,12 @@ staffing plans and reporting pipelines — built as tested, documented code inst
 
 ## Featured projects
 
-All four are clean-room re-implementations of production work, with synthetic data and fictional names.
+The first one is a complete planning case, invented from end to end. The other four are clean-room
+re-implementations of production work. All five use synthetic data and fictional names.
 
 | Project | The question it answers | Stack |
 |---|---|---|
+| [**clinical-planning-database**](https://github.com/josuebernalr49-source/clinical-planning-database) | How much will next year bring, and who do we need? A million-row database, the SQL that answers and the budget that comes out ([open it in your browser](https://josuebernalr49-source.github.io/clinical-planning-database/) · [read the memo](https://github.com/josuebernalr49-source/clinical-planning-database/blob/main/docs/budget-2027.md)) | SQL · DuckDB · Excel · DuckDB-Wasm |
 | [**clinical-ops-etl**](https://github.com/josuebernalr49-source/clinical-ops-etl) | How do we get *one trusted activity table* out of messy exports from four sites? | pandas · DuckDB · Parquet · pytest |
 | [**enrollment-scenario-forecast**](https://github.com/josuebernalr49-source/enrollment-scenario-forecast) | How many active subjects per study, month and year — under each scenario? ([live dashboard](https://josuebernalr49-source.github.io/enrollment-scenario-forecast/dashboard/)) | pandas · Plotly · Streamlit · Excel |
 | [**workforce-capacity-planner**](https://github.com/josuebernalr49-source/workforce-capacity-planner) | How many people does each scenario need — where and when? | pandas · holidays · DuckDB |
@@ -50,19 +52,28 @@ flowchart LR
     C --> E["Budget &<br/>operations reviews"]
     D --> E
     F["pipeline-regression-harness<br/>old vs new: 0 unexplained diffs"] -. guards .-> B
+    G[("clinical-planning-database<br/>the whole case in SQL")] --> E
+    G -. "same numbers" .-> C
+    G -. "same numbers" .-> D
 ```
 
 <table>
   <tr>
-    <td width="33%" valign="top">
-      <a href="https://github.com/josuebernalr49-source/clinical-ops-etl"><img src="https://raw.githubusercontent.com/josuebernalr49-source/clinical-ops-etl/main/docs/img/executed_by_month.png" alt="Line chart: executed activities per month for four fictional sites, 2021 to 2026 (synthetic data)"></a>
-      <br><sub><b>clinical-ops-etl</b> · executed activities per site and month</sub>
+    <td width="50%" valign="top">
+      <a href="https://josuebernalr49-source.github.io/clinical-planning-database/"><img src="https://raw.githubusercontent.com/josuebernalr49-source/clinical-planning-database/main/docs/img/explorer.png" alt="Web page: why 2026 revenue missed the budget, with its waterfall chart and the SQL behind it (synthetic data)"></a>
+      <br><sub><b>clinical-planning-database</b> · 26 business questions in SQL (opens the web explorer)</sub>
     </td>
-    <td width="33%" valign="top">
+    <td width="50%" valign="top">
       <a href="https://josuebernalr49-source.github.io/enrollment-scenario-forecast/dashboard/"><img src="https://raw.githubusercontent.com/josuebernalr49-source/enrollment-scenario-forecast/main/docs/img/forecast_scenarios.png" alt="Line chart: actual active subjects up to November 2026, then Pessimistic, Conservative and Optimistic projections to 2031 (synthetic data)"></a>
       <br><sub><b>enrollment-scenario-forecast</b> · actuals + three scenarios (opens the live dashboard)</sub>
     </td>
-    <td width="33%" valign="top">
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/josuebernalr49-source/clinical-ops-etl"><img src="https://raw.githubusercontent.com/josuebernalr49-source/clinical-ops-etl/main/docs/img/executed_by_month.png" alt="Line chart: executed activities per month for four fictional sites, 2021 to 2026 (synthetic data)"></a>
+      <br><sub><b>clinical-ops-etl</b> · executed activities per site and month</sub>
+    </td>
+    <td width="50%" valign="top">
       <a href="https://github.com/josuebernalr49-source/workforce-capacity-planner"><img src="https://raw.githubusercontent.com/josuebernalr49-source/workforce-capacity-planner/main/docs/img/03_fte_by_scenario.png" alt="Line chart: network FTE needed under three scenarios against current headcount, 2027 to 2031 (synthetic data)"></a>
       <br><sub><b>workforce-capacity-planner</b> · FTE needed vs current headcount</sub>
     </td>
@@ -113,10 +124,12 @@ como hojas de cálculo frágiles.
 
 ### Proyectos destacados
 
-Los cuatro son re-implementaciones desde cero de trabajo real, con datos sintéticos y nombres ficticios.
+El primero es un caso completo de planeación, inventado de principio a fin. Los otros cuatro son
+re-implementaciones desde cero de trabajo real. Los cinco usan datos sintéticos y nombres ficticios.
 
 | Proyecto | La pregunta que responde |
 |---|---|
+| [**clinical-planning-database**](https://github.com/josuebernalr49-source/clinical-planning-database/blob/main/README.es.md) | ¿Cuánto traerá el próximo año y a quién necesitamos? Una base de un millón de filas, el SQL que responde y el presupuesto que sale de ella ([ábrela en tu navegador](https://josuebernalr49-source.github.io/clinical-planning-database/?lang=es) · [lee el memo](https://github.com/josuebernalr49-source/clinical-planning-database/blob/main/docs/budget-2027.es.md)) |
 | [**clinical-ops-etl**](https://github.com/josuebernalr49-source/clinical-ops-etl) | ¿Cómo obtener *una sola tabla confiable* de actividades a partir de exportaciones desordenadas de cuatro centros? |
 | [**enrollment-scenario-forecast**](https://github.com/josuebernalr49-source/enrollment-scenario-forecast) | ¿Cuántos sujetos activos habrá por estudio, mes y año en cada escenario? ([tablero en vivo](https://josuebernalr49-source.github.io/enrollment-scenario-forecast/dashboard/)) |
 | [**workforce-capacity-planner**](https://github.com/josuebernalr49-source/workforce-capacity-planner) | ¿Cuántas personas necesita cada escenario, dónde y cuándo? |
